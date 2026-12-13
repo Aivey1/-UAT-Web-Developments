@@ -11,6 +11,7 @@ $company = "Black Planet Adventures";
 <!-- Load the jQuery library -->
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 
+<link rel="stylesheet" href="style.css">
 <style>
 body {
     background: #101010;
@@ -78,7 +79,7 @@ footer {
 <a href="application.php">Apply</a>
 <a href="countdown.php">Countdown</a>
 <a href="faq.php">FAQ</a>
-</nav>
+<a href="tours.php">Tours</a></nav>
 
 <main>
 <h2>Mars Travel FAQ</h2>
