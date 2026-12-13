@@ -29,3 +29,6 @@ footer { text-align: center; padding: 24px; color: #ddd; }
 .countdown-grid span { display: block; font-size: 14px; }
 #launch-message { font-weight: bold; margin-bottom: 0; }
 .countdown-note { color: #e3d9d3; font-size: 14px; }
+
+/* Responsive tour results table. */
+table { width:100%; border-collapse:collapse; } th,td { padding:8px; text-align:left; border-bottom:1px solid #a77c6b; } th { color:#ffb58d; }
