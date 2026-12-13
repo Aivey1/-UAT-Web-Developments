@@ -2,9 +2,19 @@
 
 This fictional Mars travel site combines the pilot application, launch countdown, jQuery FAQ, employee intranet and tour inventory. Start at index.php.
 
+## Live InfinityFree checks • December 13, 2026
+
+[Open the site](https://blackplanetadventures.wuaze.com/) • [Test Tours](https://blackplanetadventures.wuaze.com/tours.php)
+
+The homepage and all six menu destinations opened. The countdown displayed numbers, the first FAQ answer expanded with jQuery, and an empty pilot application prompted for a name.
+
+After configuring the hosted MySQL database, the PHP Tours page displayed all five imported records on two consecutive reloads. Filtering the JSON by minimum seats returned three tours for 10, no matches for 17, and all five for zero.
+
+The hosted employee login page opened. Successful authentication and a completed pilot submission were tested locally only. The captioned demo uses local test screenshots.
+
 ## Local test report • December 13, 2026
 
-PHP 8.4.27, PDO MySQL, MariaDB 10.11.18 and headless Chromium. These results cover the local project. Hosted PHP and MySQL require separate verification.
+PHP 8.4.27, PDO MySQL, MariaDB 10.11.18 and headless Chromium. These results cover the local project. See above for production results.
 
 | Test | Observed result |
 | --- | --- |
