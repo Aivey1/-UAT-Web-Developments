@@ -12,6 +12,6 @@ if (data) {
    const row = body.insertRow();
    for (const key of ['name','duration_days','seats']) row.insertCell().textContent = tour[key];
   }
-  document.getElementById('count').textContent = matches.length + ' tours';
+  document.getElementById('count').textContent = matches.length === 0 ? 'No tours match. Try fewer seats.' : matches.length + (matches.length === 1 ? ' tour' : ' tours');
  });
 }

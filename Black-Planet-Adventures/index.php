@@ -9,10 +9,11 @@
 </head>
 <body>
 <header><h1>Black Planet Adventures</h1><p>Your journey beyond Earth begins here.</p></header>
-<nav aria-label="Main navigation"><a href="index.php" aria-current="page">Home</a><a href="application.php">Pilot Application</a><a href="countdown.php">Mars Countdown</a><a href="faq.php">FAQ</a><a href="tours.php">Tours</a></nav>
+<?php require __DIR__ . '/navigation.php'; ?>
 <main class="panel">
   <h2>Explore Mars With Us</h2>
   <p>Black Planet Adventures is a future-focused space tourism company planning unforgettable guided journeys to Mars. Our mission is to make space exploration exciting, safe, and accessible to tomorrow's travelers.</p>
+  <a class="button" href="tours.php">Compare Mars Tours</a>
   <p>We're looking for skilled, curious pilots ready to lead the next generation of explorers. Think you have what it takes?</p>
   <a class="button" href="application.php">Apply to Be a Pilot</a>
 </main>

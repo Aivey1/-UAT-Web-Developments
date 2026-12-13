@@ -32,3 +32,18 @@ footer { text-align: center; padding: 24px; color: #ddd; }
 
 /* Responsive tour results table. */
 table { width:100%; border-collapse:collapse; } th,td { padding:8px; text-align:left; border-bottom:1px solid #a77c6b; } th { color:#ffb58d; }
+
+/* Keep FAQ controls readable on mobile and show the expanded state. */
+.question { width:100%; text-align:left; margin-top:12px; }
+.question::after { content:'+'; float:right; }
+.question[aria-expanded=true]::after { content:'−'; }
+.answer { display:none; padding:16px; background:#111827; }
+.info { border-top:1px solid #a77c6b; }
+.panel { overflow-wrap:anywhere; }
+@media(max-width:540px) {
+ nav { gap:4px; }
+ nav a { padding:8px; }
+ .countdown { padding:8px; }
+ .countdown-grid { gap:4px; }
+ th,td { padding:6px 4px; }
+}

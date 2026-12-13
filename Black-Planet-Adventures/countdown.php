@@ -26,11 +26,7 @@ if ($secondsLeft <= 0) {
 </head>
 <body>
 <header><h1>Black Planet Adventures</h1><p>Your journey beyond Earth begins here.</p></header>
-<nav aria-label="Main navigation">
-  <a href="index.php">Home</a>
-  <a href="application.php">Pilot Application</a>
-  <a href="countdown.php" aria-current="page">Mars Countdown</a>
-<a href="faq.php">FAQ</a><a href="tours.php">Tours</a></nav>
+<?php require __DIR__ . '/navigation.php'; ?>
 <main class="panel">
   <h2>Next Mars Departure</h2>
   <p>Our next <strong>fictional demonstration flight</strong> is scheduled for <strong><?php echo htmlspecialchars($launch->format('F j, Y \a\t g:i A'), ENT_QUOTES, 'UTF-8'); ?> UTC</strong>.</p>

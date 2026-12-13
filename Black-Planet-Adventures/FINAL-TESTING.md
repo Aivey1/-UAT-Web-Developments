@@ -1,9 +1,25 @@
-# Final project setup and testing
-Import database.sql into MySQL using phpMyAdmin. Place this folder in XAMPP htdocs and start Apache and MySQL. Open http://localhost/Black-Planet-Adventures/index.php. For hosted use set DB_HOST, DB_NAME, DB_USER and DB_PASSWORD privately. Never commit credentials.
-## Manual tests (not yet executed)
-- Reliability: reload Tours twice; expect five records with the supplied seed database. Stop MySQL locally; expect a database unavailable message. Restart MySQL.
-- Accuracy: set minimum seats to 10; expect three tours (Explorer, Discovery, Phobos). Set 17; expect zero.
-- UI: navigate Home, Application, Countdown, FAQ and Tours on a phone; open and close a FAQ answer; check readable layout and no horizontal overflow.
-- Application: submit empty form and check validation; use fictional details for valid submission.
-- Countdown: observe the minute update.
-Capture actual screenshots or a screen recording of these tests. Submit source link and video under five minutes. GitHub alone does not execute PHP/MySQL.
+# Black Planet Adventures | Alverse Ivey | CSC256
+
+This fictional Mars travel site combines the pilot application, launch countdown, jQuery FAQ, employee intranet and tour inventory. Start at index.php.
+
+## Local test report • December 13, 2026
+
+PHP 8.4.27, PDO MySQL, MariaDB 10.11.18 and headless Chromium. These results cover the local project. Hosted PHP and MySQL require separate verification.
+
+| Test | Observed result |
+| --- | --- |
+| Reliability | After two reloads, Tours returned five records each time. |
+| Accuracy | The JSON contained five records. A minimum of 10 seats showed Mars Explorer, Red Planet Discovery and Phobos Flyby. At 17 there were no matches. Zero restored all five. |
+| Interface | All six menu destinations opened and marked the current page. No horizontal overflow at 375 × 812. No uncaught JavaScript errors. |
+| FAQ | Local jQuery 3.7.1 opened and closed the first answer. |
+| Countdown | Advancing the browser clock by 60 seconds changed the minutes display. |
+| Form | Empty submission stopped. Seven fictional answers reached results.php via POST and displayed a summary. |
+| Login | Wrong password rejected. A temporary local account accessed Mission Control. After logout the intranet redirected to login. |
+
+## Hosting and reproduction
+
+1. Use a dedicated empty MySQL database. Select it in phpMyAdmin and import database.sql. It creates the tours and employee_login tables without creating or switching databases.
+2. Place the PHP, CSS and JavaScript files directly in the site's web directory, including navigation.php, database.php and jquery-3.7.1.min.js. Preserve existing files in a backup. Keep SQL and documentation out of the web directory.
+3. Copy db.example.php to db.local.php on the server. Fill in host, name, user and password from the hosting account. Keep credentials out of Git and submissions. Alternatively set DB_HOST, DB_NAME, DB_USER and DB_PASSWORD.
+4. For local use run php -S 127.0.0.1:8181 in this folder with PDO MySQL enabled. Open http://127.0.0.1:8181/. To test employee access, add a test userid and a PHP password_hash value to employee_login privately. No default account ships with the site.
+5. Repeat the checks above on the hosted site. Confirm the domain opens the actual homepage and the tour table shows live records before submitting the hosted URL.

@@ -6,42 +6,17 @@ header("Cache-Control: no-store");
 $error = "";
 $page = $_GET["page"] ?? "login";
 
-// Connect to the existing Mars tourism database.
+// Logout must still work if the database goes offline.
+if (isset($_POST['logout'])) {
+    session_unset();
+    session_destroy();
+    header('Location: login.php');
+    exit;
+}
+require_once __DIR__ . '/database.php';
 try {
-    $db = new PDO(
-        "mysql:host=localhost;dbname=mars_tourism;charset=utf8mb4",
-        "root",
-        ""
-    );
-
-    // Create the login table if it does not exist.
-    $db->exec("CREATE TABLE IF NOT EXISTS employee_login (
-        userid VARCHAR(50) PRIMARY KEY,
-        password_hash VARCHAR(255) NOT NULL
-    )");
-
-    // Create a demonstration account for local testing only.
-    if (in_array($_SERVER["REMOTE_ADDR"], ["127.0.0.1", "::1"], true)) {
-        $stmt = $db->prepare(
-            "INSERT IGNORE INTO employee_login
-            (userid, password_hash) VALUES (?, ?)"
-        );
-        $stmt->execute([
-            "employee",
-            password_hash("Mars2026", PASSWORD_DEFAULT)
-        ]);
-    }
-
-    // Process login and logout requests.
-    if ($_SERVER["REQUEST_METHOD"] === "POST") {
-
-        if (isset($_POST["logout"])) {
-            session_unset();
-            session_destroy();
-            header("Location: login.php");
-            exit;
-        }
-
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        $db = connectDatabase();
         $userid = trim($_POST["userid"] ?? "");
         $password = $_POST["password"] ?? "";
 
@@ -93,78 +68,7 @@ $showIntranet = $page === "intranet"
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Black Planet Adventures</title>
 
-<style>
-* {
-    box-sizing: border-box;
-}
-body {
-    margin: 0;
-    background: #101522;
-    color: white;
-    font-family: Arial, sans-serif;
-}
-header {
-    background: #080b12;
-    padding: 30px;
-    text-align: center;
-}
-header h1 {
-    color: #ff783c;
-}
-nav {
-    background: #202a3c;
-    padding: 18px;
-    text-align: center;
-}
-nav a {
-    color: white;
-    margin: 10px;
-    text-decoration: none;
-    display: inline-block;
-}
-nav a:hover {
-    color: orange;
-}
-main {
-    max-width: 750px;
-    margin: 40px auto;
-    padding: 30px;
-    background: #202a3c;
-    border-radius: 12px;
-}
-input {
-    width: 100%;
-    padding: 14px;
-    margin: 10px 0 20px;
-    border-radius: 6px;
-    border: 1px solid gray;
-}
-button {
-    background: #e65c24;
-    color: white;
-    padding: 14px 25px;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-}
-button:hover {
-    background: #b94315;
-}
-.info {
-    background: #303d52;
-    padding: 20px;
-    margin: 15px 0;
-    border-radius: 8px;
-}
-.error {
-    color: #ff9999;
-}
-footer {
-    text-align: center;
-    padding: 25px;
-    color: #cccccc;
-}
-</style>
+<link rel="stylesheet" href="style.css">
 
 <script>
 // Validate both fields before submitting the login form.
@@ -188,15 +92,9 @@ function validateLogin() {
     <p>Employee Mission Control</p>
 </header>
 
-<nav>
-    <a href="index.php">Home</a>
-    <a href="application.php">Pilot Application</a>
-    <a href="countdown.php">Countdown</a>
-    <a href="login.php">Employee Login</a>
-    <a href="login.php?page=intranet">Intranet</a>
-</nav>
+<?php require __DIR__ . '/navigation.php'; ?>
 
-<main>
+<main class="panel">
 
 <?php if ($showIntranet): ?>
 
